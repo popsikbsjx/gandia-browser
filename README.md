@@ -76,7 +76,7 @@ dotnet restore
 dotnet publish src/Gandia.Desktop -c Release -r win-x64 --self-contained
 ```
 
-### Running on Windows 10
+### Running on Windows
 
 1. **Install .NET 8 SDK**  
    Download from: https://dotnet.microsoft.com/download/dotnet/8.0

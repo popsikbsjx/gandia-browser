@@ -66,9 +66,54 @@ Think of raw internet traffic like **dirty sandbox sand** — full of trackers, 
 ## 🛠️ Building from Source
 
 ```bash
-git clone <repository-url>
-cd gandia-browser
+git clone https://github.com/popsikbsjx/gandia-browser.git
+cd gandia-browser/gandia-browser
+
+# Restore NuGet packages
+dotnet restore
 
 # Native AOT Build (Desktop)
 dotnet publish src/Gandia.Desktop -c Release -r win-x64 --self-contained
 ```
+
+### Running on Windows 10
+
+1. **Install .NET 8 SDK**  
+   Download from: https://dotnet.microsoft.com/download/dotnet/8.0
+
+2. **Install Tor** (required — all traffic goes through local SOCKS5 proxy `127.0.0.1:9050`)  
+   Download Tor Expert Bundle: https://www.torproject.org/download/  
+   Or install via Chocolatey:
+   ```powershell
+   choco install tor
+   ```
+   Start Tor:
+   ```powershell
+   tor
+   ```
+
+3. **Build and run**
+   ```powershell
+   dotnet publish src\Gandia.Desktop -c Release -r win-x64 --self-contained
+   .\bin\Release\net8.0\win-x64\publish\gandia-desktop.exe
+   ```
+
+4. **Other platforms**
+   ```bash
+   # macOS
+   dotnet publish src/Gandia.Desktop -c Release -r osx-arm64 --self-contained
+
+   # FreeBSD
+   dotnet publish src/Gandia.FreeBSD -c Release -r freebsd-x64 --self-contained
+
+   # Android
+   dotnet publish src/Gandia.Android -c Release -f net8.0-android
+
+   # iOS (macOS + Xcode required)
+   dotnet publish src/Gandia.iOS -c Release -f net8.0-ios
+   ```
+
+5. **Run tests**
+   ```bash
+   dotnet test tests/Gandia.Tests -c Release
+   ```

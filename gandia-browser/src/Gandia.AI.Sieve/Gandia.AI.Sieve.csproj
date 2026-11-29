@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsAvaloniaProject>false</IsAvaloniaProject>
+    <RootNamespace>Gandia.AI.Sieve</RootNamespace>
+    <AssemblyName>Gandia.AI.Sieve</AssemblyName>
+    <TrimMode>partial</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gandia.Core\Gandia.Core.csproj" />
+    <ProjectReference Include="..\Gandia.Tor\Gandia.Tor.csproj" />
+  </ItemGroup>
+
+</Project>

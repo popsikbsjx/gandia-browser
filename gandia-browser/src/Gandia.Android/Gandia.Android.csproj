@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0-android</TargetFrameworks>
+    <IsAvaloniaProject>true</IsAvaloniaProject>
+    <RootNamespace>Gandia.Android</RootNamespace>
+    <AssemblyName>Gandia.Android</AssemblyName>
+    <TrimMode>full</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <AvaloniaUseCompiledBindings>true</AvaloniaUseCompiledBindings>
+    <AndroidCreatePackagePerAbi>true</AndroidCreatePackagePerAbi>
+    <AndroidLinkMode>Full</AndroidLinkMode>
+    <AndroidLinkTool>r8</AndroidLinkTool>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gandia.UI\Gandia.UI.csproj" />
+    <PackageReference Include="Avalonia.Android" Version="11.2.0" />
+  </ItemGroup>
+
+</Project>

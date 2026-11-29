@@ -1,0 +1,90 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Gandia.UI.ViewModels;assembly=Gandia.UI"
+        xmlns:views="clr-namespace:Gandia.UI.Views;assembly=Gandia.UI"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="Gandia.UI.Views.MainView"
+        Title="Gandia Browser — Anonymous AI-Sieve">
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель навигации -->
+        <Border Grid.Row="0" Classes="toolbar">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                <Button Grid.Column="0" Content="⟲" Command="{Binding Navigate}" 
+                        IsEnabled="{Binding !IsLoading}" Classes="nav-button" ToolTip.Tip="Обновить" />
+                <Button Grid.Column="1" Content="◀" Command="{Binding GoBack}" 
+                        IsEnabled="{Binding CanGoBack}" Classes="nav-button" />
+                <Button Grid.Column="2" Content="▶" Command="{Binding GoForward}" 
+                        IsEnabled="{Binding CanGoForward}" Classes="nav-button" />
+                <TextBox Grid.Column="3" Text="{Binding Address, Mode=TwoWay}" 
+                         Classes="address-bar" Watermark="Введите адрес .onion или https://..." 
+                         KeyDown="OnAddressKeyDown" />
+                <Button Grid.Column="4" Content="Новая личность" Command="{Binding NewIdentity}" 
+                        Classes="identity-button" ToolTip.Tip="Сменить цепь Tor (NEWNYM)" />
+            </Grid>
+        </Border>
+
+        <!-- Виджет телеметрии «Сито» (строка состояния сверху) -->
+        <Border Grid.Row="0" Grid.RowSpan="1" VerticalAlignment="Bottom" Classes="telemetry-bar">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto">
+                <TextBlock Grid.Column="0" Text="{Binding Telemetry.TorStatus}" 
+                           Classes="telemetry-item" />
+                <TextBlock Grid.Column="1" Text="{Binding Telemetry.CurrentNode}" 
+                           Classes="telemetry-item" />
+                <TextBlock Grid.Column="2" Text="{Binding Telemetry.TrackersBlocked, StringFormat='Трекеров отсеяно: {0}'}" 
+                           Classes="telemetry-item" />
+                <TextBlock Grid.Column="3" Text="{Binding Telemetry.PurityPercent, StringFormat='Чистота: {0:F1}%'}" 
+                           Classes="telemetry-item" />
+                <TextBlock Grid.Column="4" Text="{Binding Telemetry.Uptime}" 
+                           Classes="telemetry-item" />
+            </Grid>
+        </Border>
+
+        <!-- Основная область контента (WebView будет внедрён хост-платформой) -->
+        <ContentControl Grid.Row="1" Content="{Binding PageContent}" 
+                        Classes="content-area" />
+
+        <Border Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Left" 
+                Classes="loading-indicator" IsVisible="{Binding IsLoading}">
+            <TextBlock Text="Загрузка через Tor + Сито…" Classes="loading-text" />
+        </Border>
+
+        <!-- Выдвижная панель ИИ-ассистента (справа) -->
+        <Border Grid.Row="1" Classes="ai-sidebar" 
+                IsVisible="{Binding AiSidebarOpen}">
+            <Grid RowDefinitions="Auto,*">
+                <TextBlock Grid.Row="0" Text="ИИ-ассистент" Classes="sidebar-title" />
+                <Button Grid.Row="0" HorizontalAlignment="Right" Content="✕" 
+                        Command="{Binding ToggleAiSidebar}" Classes="sidebar-close" />
+                <ItemsControl Grid.Row="1" Items="{Binding AiAssistant.Messages}" 
+                              Classes="chat-list">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Classes="{Binding IsUser, Converter={StaticResource ChatBubbleConverter}}">
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                    <TextBox Grid.Column="0" Text="{Binding AiAssistant.Prompt, Mode=TwoWay}" 
+                             Classes="chat-input" Watermark="Задайте вопрос ИИ…" />
+                    <Button Grid.Column="1" Content="Отправить" 
+                            Command="{Binding AiAssistant.Send}" 
+                            IsEnabled="{Binding AiAssistant.IsStreaming, Converter={StaticResource InvertedBoolConverter}}" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

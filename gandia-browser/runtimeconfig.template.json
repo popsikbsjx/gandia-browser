@@ -1,0 +1,15 @@
+{
+  "runtimeOptions": {
+    "configProperties": {
+      "System.GC.Server": false,
+      "System.GC.Concurrent": true,
+      "System.GC.HeapHardLimit": 90000000,
+      "System.GC.HeapHardLimitPercent": 90,
+      "System.GC.ConserveMemory": 9,
+      "System.GC.LOHCompactionMode": 2,
+      "System.GC.EnableLargePages": false,
+      "System.Runtime.TieredCompilation": true,
+      "System.Runtime.TieredPGO": true
+    }
+  }
+}

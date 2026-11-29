@@ -1,0 +1,12 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Gandia.UI.App">
+    <Application.Styles>
+        <FluentTheme Mode="Dark" />
+    </Application.Styles>
+    <Application.Resources>
+        <SolidColorBrush x:Key="ToolbarBackground" Color="#1E1E1E" />
+        <SolidColorBrush x:Key="TelemetryBarBackground" Color="#252525" />
+        <SolidColorBrush x:Key="SidebarBackground" Color="#2A2A2A" />
+    </Application.Resources>
+</Application>

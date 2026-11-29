@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsAvaloniaProject>true</IsAvaloniaProject>
+    <RootNamespace>Gandia.FreeBSD</RootNamespace>
+    <AssemblyName>gandia-freebsd</AssemblyName>
+    <TrimMode>full</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+    <AvaloniaUseCompiledBindings>true</AvaloniaUseCompiledBindings>
+    <PublishTrimmed>true</PublishTrimmed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gandia.UI\Gandia.UI.csproj" />
+  </ItemGroup>
+
+</Project>

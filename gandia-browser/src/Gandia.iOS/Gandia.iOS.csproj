@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-ios</TargetFramework>
+    <IsAvaloniaProject>true</IsAvaloniaProject>
+    <RootNamespace>Gandia.iOS</RootNamespace>
+    <AssemblyName>Gandia.iOS</AssemblyName>
+    <TrimMode>full</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <AvaloniaUseCompiledBindings>true</AvaloniaUseCompiledBindings>
+    <MtouchLink>Full</MtouchLink>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gandia.UI\Gandia.UI.csproj" />
+    <PackageReference Include="Avalonia.iOS" Version="11.2.0" />
+  </ItemGroup>
+
+</Project>

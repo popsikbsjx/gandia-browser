@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsAvaloniaProject>false</IsAvaloniaProject>
+    <RootNamespace>Gandia.Tor</RootNamespace>
+    <AssemblyName>Gandia.Tor</AssemblyName>
+    <TrimMode>partial</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gandia.Core\Gandia.Core.csproj" />
+  </ItemGroup>
+
+</Project>

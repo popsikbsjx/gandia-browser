@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsAvaloniaProject>true</IsAvaloniaProject>
+    <RootNamespace>Gandia.UI</RootNamespace>
+    <AssemblyName>Gandia.UI</AssemblyName>
+    <TrimMode>partial</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <AvaloniaUseCompiledBindings>true</AvaloniaUseCompiledBindings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.0" />
+    <PackageReference Include="Avalonia.ReactiveUI" Version="11.2.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <ProjectReference Include="..\Gandia.Core\Gandia.Core.csproj" />
+    <ProjectReference Include="..\Gandia.Tor\Gandia.Tor.csproj" />
+    <ProjectReference Include="..\Gandia.AI.Sieve\Gandia.AI.Sieve.csproj" />
+  </ItemGroup>
+
+</Project>

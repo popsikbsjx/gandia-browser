@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsAvaloniaProject>true</IsAvaloniaProject>
+    <RootNamespace>Gandia.Desktop</RootNamespace>
+    <AssemblyName>gandia-desktop</AssemblyName>
+    <TrimMode>full</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+    <AvaloniaUseCompiledBindings>true</AvaloniaUseCompiledBindings>
+    <PublishTrimmed>true</PublishTrimmed>
+    <AotExceptionOnUnmarshalableIL>false</AotExceptionOnUnmarshalableIL>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gandia.UI\Gandia.UI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'freebsd-x64' OR '$(RuntimeIdentifier)' == 'linux-x64'">
+    <PackageReference Include="Avalonia.Native" Version="11.2.0" />
+  </ItemGroup>
+
+</Project>
